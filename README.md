@@ -1,6 +1,7 @@
 # mcp-a2a-lint
 
 [![CI](https://github.com/Afreed007/mcp-a2a-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Afreed007/mcp-a2a-lint/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/mcp-a2a-lint.svg)](https://pypi.org/project/mcp-a2a-lint/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -71,6 +72,37 @@ Flags breaking changes such as:
     python-version: "3.12"
 - run: pip install mcp-a2a-lint
 - run: mcp-a2a-lint check ./agent-schemas/
+```
+
+## Pre-commit Hook
+
+Add to `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/Afreed007/mcp-a2a-lint
+    rev: v0.1.1
+    hooks:
+      - id: mcp-a2a-lint
+        files: ^schemas/.*\.json$
+```
+
+## Example Output
+
+```text
+$ mcp-a2a-lint check tests/fixtures/mcp_invalid.json
+                     [MCP] tests/fixtures/mcp_invalid.json
+┌───────────┬──────────────────────────────┬─────────────────────────────────┐
+│ Severity  │ Rule                         │ Path                            │
+├───────────┼──────────────────────────────┼─────────────────────────────────┤
+│ ERROR     │ missing-description          │ $.tools[0].description          │
+│ ERROR     │ missing-required-property    │ $.tools[0].inputSchema.required │
+│ WARN      │ missing-property-description │ $.tools[0].inputSchema.propert… │
+│ ERROR     │ duplicate-tool-name          │ $.tools[1].name                 │
+│ ERROR     │ invalid-json-schema          │ $.tools[1].inputSchema          │
+└───────────┴──────────────────────────────┴─────────────────────────────────┘
+
+Summary: 4 error(s), 1 warning(s)
 ```
 
 ## License

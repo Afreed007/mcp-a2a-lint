@@ -1,0 +1,6 @@
+- id: mcp-a2a-lint
+  name: mcp-a2a-lint
+  description: Lint MCP tools/list manifests and A2A agent-card.json files
+  entry: mcp-a2a-lint check
+  language: python
+  types: [json]
