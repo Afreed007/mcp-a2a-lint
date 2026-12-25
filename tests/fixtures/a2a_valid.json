@@ -1,0 +1,16 @@
+{
+  "name": "ResearchAgent",
+  "description": "An agent that searches and summarizes scientific papers.",
+  "url": "https://agents.example.com/research",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": true
+  },
+  "skills": [
+    {
+      "id": "summarize_paper",
+      "name": "Summarize Paper",
+      "description": "Generates a concise summary of a research paper."
+    }
+  ]
+}

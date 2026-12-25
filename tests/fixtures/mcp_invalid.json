@@ -1,0 +1,24 @@
+{
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          }
+        },
+        "required": ["city", "nonexistent_field"]
+      }
+    },
+    {
+      "name": "get_weather",
+      "description": "Duplicate tool name.",
+      "inputSchema": {
+        "type": "not_a_real_json_schema_type"
+      }
+    }
+  ]
+}

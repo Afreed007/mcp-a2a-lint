@@ -1,0 +1,22 @@
+{
+  "tools": [
+    {
+      "name": "search_docs",
+      "description": "Search internal documentation by keyword query.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query string."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of results to return."
+          }
+        },
+        "required": ["query"]
+      }
+    }
+  ]
+}
