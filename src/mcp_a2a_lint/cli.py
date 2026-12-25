@@ -1,4 +1,4 @@
-"""Typer CLI entry point for agentlint."""
+"""Typer CLI entry point for mcp-a2a-lint."""
 
 from __future__ import annotations
 
@@ -11,19 +11,19 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from agentlint import __version__
-from agentlint.a2a_rules import is_a2a_card, lint_a2a
-from agentlint.diff_engine import diff_schemas
-from agentlint.mcp_rules import (
+from mcp_a2a_lint import __version__
+from mcp_a2a_lint.a2a_rules import is_a2a_card, lint_a2a
+from mcp_a2a_lint.diff_engine import diff_schemas
+from mcp_a2a_lint.mcp_rules import (
     extract_tools,
     get_json_schema_validator,
     is_mcp_manifest,
     lint_mcp,
 )
-from agentlint.models import Diagnostic
+from mcp_a2a_lint.models import Diagnostic
 
 app = typer.Typer(
-    name="agentlint",
+    name="mcp-a2a-lint",
     help="Fast, offline linter, contract tester, and diff tool for MCP & A2A schemas.",
     no_args_is_help=True,
 )
@@ -56,8 +56,8 @@ def _collect_json_files(target: Path) -> list[Path]:
 
 @app.command()
 def version() -> None:
-    """Show the agentlint version."""
-    console.print(f"agentlint {__version__}")
+    """Show the mcp-a2a-lint version."""
+    console.print(f"mcp-a2a-lint {__version__}")
 
 
 @app.command()

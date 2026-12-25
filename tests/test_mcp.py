@@ -5,8 +5,8 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from agentlint.cli import app
-from agentlint.mcp_rules import lint_mcp
+from mcp_a2a_lint.cli import app
+from mcp_a2a_lint.mcp_rules import lint_mcp
 
 FIXTURES = Path(__file__).parent / "fixtures"
 runner = CliRunner()

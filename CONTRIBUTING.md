@@ -1,13 +1,13 @@
-# Contributing to agentlint
+# Contributing to mcp-a2a-lint
 
-Thank you for your interest in contributing to **agentlint**!
+Thank you for your interest in contributing to **mcp-a2a-lint**!
 
 ## Development Setup
 
 1. Clone the repository and create a virtual environment:
    ```bash
-   git clone https://github.com/Afreed007/agentlint.git
-   cd agentlint
+   git clone https://github.com/Afreed007/mcp-a2a-lint.git
+   cd mcp-a2a-lint
    python -m venv .venv
    # Windows:
    .venv\Scripts\activate
@@ -31,6 +31,6 @@ ruff check src tests
 
 ## Guidelines
 
-- Keep `agentlint` **lightweight and offline** (no heavy ML/GPU dependencies or network calls).
+- Keep `mcp-a2a-lint` **lightweight and offline** (no heavy ML/GPU dependencies or network calls).
 - Add unit tests and fixtures in `tests/` for any new lint rules, trace checks, or diff rules.
 - Follow existing code style enforced by `ruff`.

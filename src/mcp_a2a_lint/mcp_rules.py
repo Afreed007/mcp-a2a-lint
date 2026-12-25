@@ -9,7 +9,7 @@ from jsonschema.exceptions import SchemaError
 from jsonschema.validators import validator_for
 from pydantic import ValidationError
 
-from agentlint.models import Diagnostic, MCPToolModel
+from mcp_a2a_lint.models import Diagnostic, MCPToolModel
 
 
 def is_mcp_manifest(data: Any) -> bool:
@@ -122,7 +122,6 @@ def lint_mcp(data: Any, max_description_chars: int = 500) -> list[Diagnostic]:
             )
             continue
 
-        # Validate baseline structural fields via Pydantic when possible
         try:
             MCPToolModel.model_validate(tool)
         except ValidationError:

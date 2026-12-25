@@ -1,6 +1,6 @@
 """Tests for breaking-change detection (diff_engine)."""
 
-from agentlint.diff_engine import diff_schemas
+from mcp_a2a_lint.diff_engine import diff_schemas
 
 
 def test_diff_mcp_breaking_changes() -> None:

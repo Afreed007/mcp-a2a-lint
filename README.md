@@ -1,19 +1,19 @@
-# agentlint
+# mcp-a2a-lint
 
-[![CI](https://github.com/Afreed007/agentlint/actions/workflows/ci.yml/badge.svg)](https://github.com/Afreed007/agentlint/actions/workflows/ci.yml)
+[![CI](https://github.com/Afreed007/mcp-a2a-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Afreed007/mcp-a2a-lint/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
 Fast, offline, zero-API-key linter, contract tester, and breaking-change detector for **Model Context Protocol (MCP)** tool schemas (`tools/list` JSON) and **Agent-to-Agent (A2A)** Agent Cards (`agent-card.json`).
 
-## Why agentlint?
+## Why mcp-a2a-lint?
 
-Existing agent validators typically inspect only one protocol or require running a live server. `agentlint` gives you a single, ultra-lightweight CLI for CI/CD and local terminals that works completely offline across both **MCP** and **A2A** schemas.
+Existing agent validators typically inspect only one protocol or require running a live server. `mcp-a2a-lint` gives you a single, ultra-lightweight CLI for CI/CD and local terminals that works completely offline across both **MCP** and **A2A** schemas.
 
 ## Installation
 
 ```bash
-pip install agentlint
+pip install mcp-a2a-lint
 ```
 
 For local development:
@@ -27,9 +27,9 @@ pip install -e ".[dev]"
 ### 1. Lint MCP manifests & A2A Agent Cards (`check`)
 
 ```bash
-agentlint check ./schemas/
-agentlint check tools_list.json
-agentlint check agent-card.json --format json
+mcp-a2a-lint check ./schemas/
+mcp-a2a-lint check tools_list.json
+mcp-a2a-lint check agent-card.json --format json
 ```
 
 Detects:
@@ -43,8 +43,8 @@ Detects:
 Validate recorded LLM tool-call payloads or A2A handoff JSONs against a target schema completely offline without burning API credits:
 
 ```bash
-agentlint trace tools_list.json tool_call_payload.json
-agentlint trace agent-card.json a2a_handoff.json --format json
+mcp-a2a-lint trace tools_list.json tool_call_payload.json
+mcp-a2a-lint trace agent-card.json a2a_handoff.json --format json
 ```
 
 ### 3. Breaking-Change Detection (`diff`)
@@ -52,8 +52,8 @@ agentlint trace agent-card.json a2a_handoff.json --format json
 Compare two versions of an MCP manifest or A2A Agent Card:
 
 ```bash
-agentlint diff old_tools.json new_tools.json
-agentlint diff old_agent_card.json new_agent_card.json --format json
+mcp-a2a-lint diff old_tools.json new_tools.json
+mcp-a2a-lint diff old_agent_card.json new_agent_card.json --format json
 ```
 
 Flags breaking changes such as:
@@ -69,8 +69,8 @@ Flags breaking changes such as:
 - uses: actions/setup-python@v5
   with:
     python-version: "3.12"
-- run: pip install agentlint
-- run: agentlint check ./agent-schemas/
+- run: pip install mcp-a2a-lint
+- run: mcp-a2a-lint check ./agent-schemas/
 ```
 
 ## License

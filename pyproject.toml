@@ -3,8 +3,8 @@ requires = ["hatchling>=1.21.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "agentlint"
-version = "0.1.0"
+name = "mcp-a2a-lint"
+version = "0.1.1"
 description = "Fast, offline linter, contract tester, and breaking-change detector for MCP tool schemas and A2A Agent Cards."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -32,9 +32,9 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Afreed007/agentlint"
-Repository = "https://github.com/Afreed007/agentlint"
-Issues = "https://github.com/Afreed007/agentlint/issues"
+Homepage = "https://github.com/Afreed007/mcp-a2a-lint"
+Repository = "https://github.com/Afreed007/mcp-a2a-lint"
+Issues = "https://github.com/Afreed007/mcp-a2a-lint/issues"
 
 [project.optional-dependencies]
 dev = [
@@ -43,10 +43,10 @@ dev = [
 ]
 
 [project.scripts]
-agentlint = "agentlint.cli:app"
+mcp-a2a-lint = "mcp_a2a_lint.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/agentlint"]
+packages = ["src/mcp_a2a_lint"]
 
 [tool.ruff]
 target-version = "py310"

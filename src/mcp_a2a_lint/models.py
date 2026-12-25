@@ -1,4 +1,4 @@
-"""Pydantic data models for agentlint diagnostics and protocol schemas."""
+"""Pydantic data models for mcp-a2a-lint diagnostics and protocol schemas."""
 
 from __future__ import annotations
 

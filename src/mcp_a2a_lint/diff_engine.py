@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from agentlint.a2a_rules import is_a2a_card
-from agentlint.mcp_rules import extract_tools, is_mcp_manifest
-from agentlint.models import BreakingChange
+from mcp_a2a_lint.a2a_rules import is_a2a_card
+from mcp_a2a_lint.mcp_rules import extract_tools, is_mcp_manifest
+from mcp_a2a_lint.models import BreakingChange
 
 
 def _diff_mcp(old_data: dict[str, Any], new_data: dict[str, Any]) -> list[BreakingChange]:
@@ -61,7 +61,6 @@ def _diff_mcp(old_data: dict[str, Any], new_data: dict[str, Any]) -> list[Breaki
                 old_type = old_prop.get("type")
                 new_type = new_prop.get("type")
                 if old_type and new_type and old_type != new_type:
-                    # Widening integer -> number is backwards-compatible
                     if not (old_type == "integer" and new_type == "number"):
                         changes.append(
                             BreakingChange(

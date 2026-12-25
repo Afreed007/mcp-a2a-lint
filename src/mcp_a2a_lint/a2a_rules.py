@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 
 from pydantic import ValidationError
 
-from agentlint.models import A2ACardModel, A2ASkillModel, Diagnostic
+from mcp_a2a_lint.models import A2ACardModel, A2ASkillModel, Diagnostic
 
 
 def is_a2a_card(data: Any) -> bool:

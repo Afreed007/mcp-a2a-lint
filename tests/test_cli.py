@@ -5,7 +5,7 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from agentlint.cli import app
+from mcp_a2a_lint.cli import app
 
 FIXTURES = Path(__file__).parent / "fixtures"
 runner = CliRunner()
@@ -48,4 +48,4 @@ def test_cli_diff_json_output(tmp_path: Path) -> None:
 def test_cli_version() -> None:
     res = runner.invoke(app, ["version"])
     assert res.exit_code == 0
-    assert "agentlint 0.1.0" in res.stdout
+    assert "mcp-a2a-lint 0.1.1" in res.stdout
